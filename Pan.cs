@@ -41,7 +41,7 @@ namespace Ephemera.NBagOfUis
         }
 
         /// <summary>For styling.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Color DrawColor { get { return _brush.Color; } set { _brush.Color = value; } }
         #endregion
 
@@ -79,10 +79,10 @@ namespace Ephemera.NBagOfUis
         /// </summary>
         private void InitializeComponent()
         {
-            this.SuspendLayout();
-            this.Name = "Pan";
-            this.Size = new System.Drawing.Size(150, 30);
-            this.ResumeLayout(false);
+            SuspendLayout();
+            Name = "pan";
+            Size = new Size(150, 30);
+            ResumeLayout(false);
         }
         #endregion
 
@@ -104,13 +104,13 @@ namespace Ephemera.NBagOfUis
             else if (_value > 0)
             {
                 pe.Graphics.FillRectangle(_brush, Width / 2, 0, (int)(Width / 2 * _value), Height);
-                panValue = $"{_value * 100:F0}%R";
+                panValue = $"{_value:f02} right";
             }
             else // < 0
             {
                 int w = (int)(Width / 2 * -_value);
                 pe.Graphics.FillRectangle(_brush, (Width / 2 - w), 0, w, Height);
-                panValue = $"{_value * -100:F0}%L";
+                panValue = $"{-_value:f02} left";
             }
 
             // Draw text.

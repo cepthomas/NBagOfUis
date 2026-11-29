@@ -64,37 +64,47 @@
             // tvInfo
             // 
             tvInfo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            tvInfo.Location = new System.Drawing.Point(14, 606);
+            tvInfo.Location = new System.Drawing.Point(14, 638);
             tvInfo.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            tvInfo.MatchUseBackground = true;
+            tvInfo.MaxText = 10000;
             tvInfo.Name = "tvInfo";
-            tvInfo.Size = new System.Drawing.Size(968, 147);
+            tvInfo.Prompt = "";
+            tvInfo.Size = new System.Drawing.Size(968, 155);
             tvInfo.TabIndex = 5;
+            tvInfo.WordWrap = true;
             // 
             // propGrid
             // 
-            propGrid.BackColor = System.Drawing.SystemColors.Control;
-            propGrid.Location = new System.Drawing.Point(490, 193);
+            propGrid.BackColor = System.Drawing.Color.Khaki;
+            propGrid.Location = new System.Drawing.Point(490, 203);
             propGrid.Name = "propGrid";
-            propGrid.Size = new System.Drawing.Size(274, 399);
+            propGrid.Size = new System.Drawing.Size(274, 420);
             propGrid.TabIndex = 20;
             // 
             // clickGrid1
             // 
-            clickGrid1.BackColor = System.Drawing.Color.LightPink;
+            clickGrid1.BackColor = System.Drawing.Color.LavenderBlush;
             clickGrid1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            clickGrid1.Location = new System.Drawing.Point(491, 50);
+            clickGrid1.Location = new System.Drawing.Point(491, 53);
             clickGrid1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             clickGrid1.Name = "clickGrid1";
-            clickGrid1.Size = new System.Drawing.Size(274, 136);
+            clickGrid1.Size = new System.Drawing.Size(274, 143);
             clickGrid1.TabIndex = 1;
             // 
             // slider1
             // 
-            slider1.BackColor = System.Drawing.Color.Gainsboro;
+            slider1.BackColor = System.Drawing.Color.RosyBrown;
             slider1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            slider1.Location = new System.Drawing.Point(1017, 50);
+            slider1.DrawColor = System.Drawing.Color.White;
+            slider1.Label = "";
+            slider1.Location = new System.Drawing.Point(1017, 53);
+            slider1.Maximum = 10D;
+            slider1.Minimum = 0D;
             slider1.Name = "slider1";
-            slider1.Size = new System.Drawing.Size(197, 49);
+            slider1.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            slider1.Resolution = 0.1D;
+            slider1.Size = new System.Drawing.Size(197, 51);
             slider1.TabIndex = 23;
             // 
             // toolStrip1
@@ -103,7 +113,7 @@
             toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { btnSettings, toolStripSeparator2, toolStripSeparator3, toolStripSlider1, toolStripSeparator4, toolStripMeter1, toolStripSeparator5, btnYo, toolStripSeparator1 });
             toolStrip1.Location = new System.Drawing.Point(0, 0);
             toolStrip1.Name = "toolStrip1";
-            toolStrip1.Size = new System.Drawing.Size(1225, 41);
+            toolStrip1.Size = new System.Drawing.Size(1225, 43);
             toolStrip1.TabIndex = 25;
             toolStrip1.Text = "toolStrip1";
             // 
@@ -112,147 +122,191 @@
             btnSettings.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             btnSettings.ImageTransparentColor = System.Drawing.Color.Magenta;
             btnSettings.Name = "btnSettings";
-            btnSettings.Size = new System.Drawing.Size(61, 38);
+            btnSettings.Size = new System.Drawing.Size(64, 40);
             btnSettings.Text = "settings";
             // 
             // toolStripSeparator2
             // 
             toolStripSeparator2.Name = "toolStripSeparator2";
-            toolStripSeparator2.Size = new System.Drawing.Size(6, 41);
+            toolStripSeparator2.Size = new System.Drawing.Size(6, 43);
             // 
             // toolStripSeparator3
             // 
             toolStripSeparator3.Name = "toolStripSeparator3";
-            toolStripSeparator3.Size = new System.Drawing.Size(6, 41);
+            toolStripSeparator3.Size = new System.Drawing.Size(6, 43);
             // 
             // toolStripSlider1
             // 
             toolStripSlider1.AccessibleName = "toolStripSlider1";
             toolStripSlider1.AutoSize = false;
+            toolStripSlider1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            toolStripSlider1.DrawColor = System.Drawing.Color.White;
+            toolStripSlider1.Label = "";
+            toolStripSlider1.Maximum = 10D;
+            toolStripSlider1.Minimum = 0D;
             toolStripSlider1.Name = "toolStripSlider1";
-            toolStripSlider1.Size = new System.Drawing.Size(150, 38);
+            toolStripSlider1.Resolution = 0.1D;
+            toolStripSlider1.Size = new System.Drawing.Size(150, 40);
             toolStripSlider1.Text = "toolStripSlider1";
             // 
             // toolStripSeparator4
             // 
             toolStripSeparator4.Name = "toolStripSeparator4";
-            toolStripSeparator4.Size = new System.Drawing.Size(6, 41);
+            toolStripSeparator4.Size = new System.Drawing.Size(6, 43);
             // 
             // toolStripMeter1
             // 
             toolStripMeter1.AutoSize = false;
+            toolStripMeter1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            toolStripMeter1.DrawColor = System.Drawing.Color.DarkOrange;
+            toolStripMeter1.Label = "line";
+            toolStripMeter1.Maximum = 100D;
+            toolStripMeter1.MeterType = MeterType.ContinuousLine;
+            toolStripMeter1.Minimum = 0D;
             toolStripMeter1.Name = "toolStripMeter1";
-            toolStripMeter1.Size = new System.Drawing.Size(150, 38);
-            toolStripMeter1.Text = "toolStripMeter1";
+            toolStripMeter1.Size = new System.Drawing.Size(150, 40);
+            toolStripMeter1.Text = "c";
             // 
             // toolStripSeparator5
             // 
             toolStripSeparator5.Name = "toolStripSeparator5";
-            toolStripSeparator5.Size = new System.Drawing.Size(6, 41);
+            toolStripSeparator5.Size = new System.Drawing.Size(6, 43);
             // 
             // btnYo
             // 
-            btnYo.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            btnYo.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             btnYo.ImageTransparentColor = System.Drawing.Color.Magenta;
             btnYo.Name = "btnYo";
-            btnYo.Size = new System.Drawing.Size(26, 38);
-            btnYo.Text = "toolStripButton1";
+            btnYo.Size = new System.Drawing.Size(29, 40);
+            btnYo.Text = "Yo";
             // 
             // toolStripSeparator1
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new System.Drawing.Size(6, 41);
+            toolStripSeparator1.Size = new System.Drawing.Size(6, 43);
             // 
             // meterDots
             // 
-            meterDots.BackColor = System.Drawing.Color.Gainsboro;
-            meterDots.Location = new System.Drawing.Point(1017, 271);
+            meterDots.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            meterDots.DrawColor = System.Drawing.Color.OrangeRed;
+            meterDots.Label = "dots";
+            meterDots.Location = new System.Drawing.Point(1017, 285);
+            meterDots.Maximum = 100D;
+            meterDots.MeterType = MeterType.ContinuousDots;
+            meterDots.Minimum = 0D;
             meterDots.Name = "meterDots";
-            meterDots.Size = new System.Drawing.Size(197, 60);
+            meterDots.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            meterDots.Size = new System.Drawing.Size(197, 63);
             meterDots.TabIndex = 26;
             // 
             // meterLog
             // 
-            meterLog.BackColor = System.Drawing.Color.Gainsboro;
-            meterLog.Location = new System.Drawing.Point(1017, 336);
+            meterLog.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            meterLog.DrawColor = System.Drawing.Color.OrangeRed;
+            meterLog.Label = "log";
+            meterLog.Location = new System.Drawing.Point(1017, 354);
+            meterLog.Maximum = 100D;
+            meterLog.MeterType = MeterType.Log;
+            meterLog.Minimum = 0D;
             meterLog.Name = "meterLog";
-            meterLog.Size = new System.Drawing.Size(197, 56);
+            meterLog.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            meterLog.Size = new System.Drawing.Size(197, 59);
             meterLog.TabIndex = 27;
             // 
             // meterLinear
             // 
-            meterLinear.BackColor = System.Drawing.Color.Gainsboro;
-            meterLinear.Location = new System.Drawing.Point(1017, 399);
+            meterLinear.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            meterLinear.DrawColor = System.Drawing.Color.DarkOrange;
+            meterLinear.Label = "linear";
+            meterLinear.Location = new System.Drawing.Point(1017, 420);
+            meterLinear.Maximum = 100D;
+            meterLinear.MeterType = MeterType.Linear;
+            meterLinear.Minimum = 0D;
             meterLinear.Name = "meterLinear";
-            meterLinear.Size = new System.Drawing.Size(197, 56);
+            meterLinear.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            meterLinear.Size = new System.Drawing.Size(197, 59);
             meterLinear.TabIndex = 28;
             // 
             // slider2
             // 
-            slider2.BackColor = System.Drawing.Color.Gainsboro;
+            slider2.BackColor = System.Drawing.Color.RosyBrown;
             slider2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            slider2.Location = new System.Drawing.Point(1017, 106);
+            slider2.DrawColor = System.Drawing.Color.White;
+            slider2.Label = "";
+            slider2.Location = new System.Drawing.Point(1017, 112);
             slider2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            slider2.Maximum = 10D;
+            slider2.Minimum = 0D;
             slider2.Name = "slider2";
-            slider2.Size = new System.Drawing.Size(67, 155);
+            slider2.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            slider2.Resolution = 0.1D;
+            slider2.Size = new System.Drawing.Size(67, 163);
             slider2.TabIndex = 29;
             // 
             // pan1
             // 
-            pan1.BackColor = System.Drawing.Color.Gainsboro;
-            pan1.Location = new System.Drawing.Point(1092, 218);
+            pan1.BackColor = System.Drawing.Color.LightSalmon;
+            pan1.DrawColor = System.Drawing.Color.White;
+            pan1.Location = new System.Drawing.Point(1092, 229);
             pan1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             pan1.Name = "pan1";
-            pan1.Size = new System.Drawing.Size(122, 44);
+            pan1.Size = new System.Drawing.Size(122, 46);
             pan1.TabIndex = 30;
             // 
             // pot1
             // 
-            pot1.BackColor = System.Drawing.Color.Gainsboro;
-            pot1.ForeColor = System.Drawing.Color.Black;
-            pot1.Location = new System.Drawing.Point(1092, 106);
+            pot1.DrawColor = System.Drawing.Color.Black;
+            pot1.Label = "???";
+            pot1.Location = new System.Drawing.Point(1092, 112);
             pot1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            pot1.Maximum = 100D;
+            pot1.Minimum = 0D;
             pot1.Name = "pot1";
-            pot1.Size = new System.Drawing.Size(122, 102);
+            pot1.Resolution = 5D;
+            pot1.Size = new System.Drawing.Size(122, 107);
             pot1.TabIndex = 31;
+            pot1.Taper = Taper.Linear;
+            pot1.Value = 50D;
             // 
             // filTree
             // 
-            filTree.Location = new System.Drawing.Point(12, 50);
+            filTree.BackColor = System.Drawing.Color.Wheat;
+            filTree.Location = new System.Drawing.Point(12, 53);
             filTree.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             filTree.Name = "filTree";
-            filTree.Size = new System.Drawing.Size(472, 542);
+            filTree.Size = new System.Drawing.Size(472, 571);
             filTree.TabIndex = 32;
             // 
             // choicer
             // 
-            choicer.BackColor = System.Drawing.Color.PowderBlue;
-            choicer.Location = new System.Drawing.Point(770, 271);
+            choicer.BackColor = System.Drawing.Color.Thistle;
+            choicer.Location = new System.Drawing.Point(770, 285);
             choicer.Name = "choicer";
-            choicer.Size = new System.Drawing.Size(211, 248);
+            choicer.Size = new System.Drawing.Size(211, 261);
             choicer.TabIndex = 33;
             // 
             // optionsEd
             // 
-            optionsEd.Location = new System.Drawing.Point(771, 88);
+            optionsEd.BackColor = System.Drawing.Color.Silver;
+            optionsEd.Location = new System.Drawing.Point(771, 93);
             optionsEd.Name = "optionsEd";
-            optionsEd.Size = new System.Drawing.Size(211, 174);
+            optionsEd.Size = new System.Drawing.Size(211, 183);
             optionsEd.TabIndex = 34;
             // 
             // btnDump
             // 
-            btnDump.Location = new System.Drawing.Point(771, 50);
+            btnDump.Location = new System.Drawing.Point(771, 53);
             btnDump.Name = "btnDump";
-            btnDump.Size = new System.Drawing.Size(211, 28);
+            btnDump.Size = new System.Drawing.Size(211, 29);
             btnDump.TabIndex = 35;
             btnDump.Text = "Dump these";
             btnDump.UseVisualStyleBackColor = true;
             // 
             // dropDownButton1
             // 
-            dropDownButton1.Location = new System.Drawing.Point(771, 539);
+            dropDownButton1.Location = new System.Drawing.Point(771, 567);
             dropDownButton1.Name = "dropDownButton1";
-            dropDownButton1.Size = new System.Drawing.Size(211, 28);
+            dropDownButton1.Size = new System.Drawing.Size(211, 29);
             dropDownButton1.TabIndex = 37;
             dropDownButton1.Text = "Drop Down Button";
             dropDownButton1.UseVisualStyleBackColor = true;
@@ -260,27 +314,27 @@
             // picGraphics
             // 
             picGraphics.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            picGraphics.Location = new System.Drawing.Point(1017, 470);
+            picGraphics.Location = new System.Drawing.Point(1017, 495);
             picGraphics.Name = "picGraphics";
-            picGraphics.Size = new System.Drawing.Size(196, 200);
+            picGraphics.Size = new System.Drawing.Size(196, 210);
             picGraphics.TabIndex = 38;
             picGraphics.TabStop = false;
             // 
             // btnYo2
             // 
-            btnYo2.Location = new System.Drawing.Point(1019, 683);
+            btnYo2.Location = new System.Drawing.Point(1019, 719);
             btnYo2.Name = "btnYo2";
-            btnYo2.Size = new System.Drawing.Size(46, 44);
+            btnYo2.Size = new System.Drawing.Size(46, 46);
             btnYo2.TabIndex = 39;
             btnYo2.UseVisualStyleBackColor = true;
             // 
             // TestHost
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(8F, 19F);
+            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(1225, 767);
-            Controls.Add(btnYo2);
+            ClientSize = new System.Drawing.Size(1225, 807);
             Controls.Add(picGraphics);
+            Controls.Add(btnYo2);
             Controls.Add(dropDownButton1);
             Controls.Add(btnDump);
             Controls.Add(optionsEd);

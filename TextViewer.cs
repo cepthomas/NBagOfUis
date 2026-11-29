@@ -21,7 +21,7 @@ namespace Ephemera.NBagOfUis
         #region Properties
         /// <summary>The colors to display when text is matched.</summary>
         [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public List<Matcher> Matchers
         {
             set { _matchers.Clear(); value.ForEach(v => _matchers.Add(v.Text, v)); }
@@ -36,19 +36,19 @@ namespace Ephemera.NBagOfUis
         public override Font Font { get { return _rtb.Font; } set { _rtb.Font = value; } }
 
         /// <summary>Word wrap toggle.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public bool WordWrap { get { return _rtb.WordWrap; } set { _rtb.WordWrap = value; } }
 
         /// <summary>Optional prompt.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public string Prompt { get; set; } = "";
 
         /// <summary>Limit the size.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int MaxText { get; set; } = 10000;
 
         /// <summary>Colorize mathces fore or back.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public bool MatchUseBackground { get; set; } = true;
         #endregion
 
