@@ -69,6 +69,9 @@ namespace Ephemera.NBagOfUis.Test
             slider1.Label = "|-|-|";
             slider1.ValueChanged += (_, __) => Tell($"Slider value: {slider1.Value}");
 
+            ///// ProgressBarEx.
+            toolStripProgressBar1.DrawColor = Color.Yellow;
+
             ///// Property grid.
             Image img = Image.FromFile(@"Files\glyphicons-22-snowflake.png");
             propGrid.SelectedObject = _settings;
@@ -166,7 +169,12 @@ namespace Ephemera.NBagOfUis.Test
             btnYo2.Click += (_, _) => GraphicsUtils.ColorizeControl(btnYo2, Color.Orange);
 
             ///// Go-go-go.
-            //timer1.Enabled = true;
+            timer1.Interval = 100;
+            timer1.Tick += (_, _) =>
+            {
+                toolStripProgressBar1.Value = toolStripProgressBar1.Value % toolStripProgressBar1.Maximum + 1;
+            };
+            timer1.Enabled = true;
         }
 
         protected override void OnLoad(EventArgs e)
@@ -218,10 +226,6 @@ namespace Ephemera.NBagOfUis.Test
 
             // Update
             //filTree.Init();
-        }
-
-        void Timer1_Tick(object? sender, EventArgs e)
-        {
         }
 
         void ClickGrid_IndicatorChanged(object? sender, IndicatorEventArgs e)

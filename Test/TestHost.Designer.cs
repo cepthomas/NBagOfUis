@@ -57,6 +57,8 @@
             dropDownButton1 = new DropDownButton();
             picGraphics = new System.Windows.Forms.PictureBox();
             btnYo2 = new System.Windows.Forms.Button();
+            toolStripProgressBar1 = new ToolStripProgressBarEx();
+            toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
             toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picGraphics).BeginInit();
             SuspendLayout();
@@ -110,7 +112,7 @@
             // toolStrip1
             // 
             toolStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { btnSettings, toolStripSeparator2, toolStripSeparator3, toolStripSlider1, toolStripSeparator4, toolStripMeter1, toolStripSeparator5, btnYo, toolStripSeparator1 });
+            toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { btnSettings, toolStripSeparator2, toolStripSeparator3, toolStripSlider1, toolStripSeparator4, toolStripMeter1, toolStripSeparator5, btnYo, toolStripSeparator1, toolStripProgressBar1, toolStripSeparator6 });
             toolStrip1.Location = new System.Drawing.Point(0, 0);
             toolStrip1.Name = "toolStrip1";
             toolStrip1.Size = new System.Drawing.Size(1225, 43);
@@ -328,6 +330,19 @@
             btnYo2.TabIndex = 39;
             btnYo2.UseVisualStyleBackColor = true;
             // 
+            // toolStripProgressBar1
+            // 
+            toolStripProgressBar1.ForeColor = System.Drawing.Color.DarkOrange;
+            toolStripProgressBar1.Name = "toolStripProgressBar1";
+            toolStripProgressBar1.Size = new System.Drawing.Size(100, 40);
+            toolStripProgressBar1.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            toolStripProgressBar1.Value = 10;
+            // 
+            // toolStripSeparator6
+            // 
+            toolStripSeparator6.Name = "toolStripSeparator6";
+            toolStripSeparator6.Size = new System.Drawing.Size(6, 43);
+            // 
             // TestHost
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -391,5 +406,7 @@
         private System.Windows.Forms.ToolStripButton btnYo;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.Button btnYo2;
+        private ToolStripProgressBarEx toolStripProgressBar1;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
     }
 }
