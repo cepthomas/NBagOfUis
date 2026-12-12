@@ -2,6 +2,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.ComponentModel;
 using System.Windows.Forms.Design;
+using System.Reflection;
 
 namespace Ephemera.NBagOfUis;
 
@@ -61,6 +62,9 @@ public class ToolStripProgressBarEx : ToolStripControlHost
     #region Fields
     /// <summary>Contained control.</summary>
     readonly ProgressBarEx _pbar;
+
+    /// <summary>Last text.</summary>
+    string _toolTipText = "";
     #endregion
 
     #region Properties added for this control
@@ -101,6 +105,34 @@ public class ToolStripProgressBarEx : ToolStripControlHost
     /// <summary>Optional border.</summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
     public new Padding Padding { get { return _pbar.Padding; } set { _pbar.Padding = value; } }
+
+    /// <summary>This how to do tooltips for progress. Clunky but works.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public string ToolTipTextEx
+    {
+        get
+        {
+            return _toolTipText;
+        }
+        set
+        {
+            // Only update if the text actually changed.
+            if (_toolTipText != value)
+            {
+                if (Owner == null) return;
+                _toolTipText = value;
+
+                // Get the internal ToolTip via reflection.
+                PropertyInfo? prop = typeof(ToolStrip).GetProperty("ToolTip", BindingFlags.NonPublic | BindingFlags.Instance);
+                if (prop is not null && prop.GetValue(Owner) is ToolTip toolTip)
+                {
+                    // Re-trigger the tooltip at the current cursor position.
+                    var cursorPos = Owner.PointToClient(Cursor.Position);
+                    toolTip.Show(_toolTipText, Owner, cursorPos.X, cursorPos.Y + 20);
+                }
+            }
+        }
+    }
     #endregion
 
     /// <summary>Make one.</summary>
@@ -109,8 +141,6 @@ public class ToolStripProgressBarEx : ToolStripControlHost
         _pbar = (ProgressBarEx)Control;
         AutoSize = false;
         Width = _pbar.Width;
-        //_pbar.Orientation = Orientation.Horizontal;
-        //_pbar.ValueChanged += (_, __) => ValueChanged?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>Pass through.</summary>

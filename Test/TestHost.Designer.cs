@@ -44,6 +44,10 @@
             toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
             btnYo = new System.Windows.Forms.ToolStripButton();
             toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            toolStripProgressBarEx1 = new ToolStripProgressBarEx();
+            toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
+            toolStripProgressBar1 = new System.Windows.Forms.ToolStripProgressBar();
+            toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             meterDots = new Meter();
             meterLog = new Meter();
             meterLinear = new Meter();
@@ -57,8 +61,7 @@
             dropDownButton1 = new DropDownButton();
             picGraphics = new System.Windows.Forms.PictureBox();
             btnYo2 = new System.Windows.Forms.Button();
-            toolStripProgressBar1 = new ToolStripProgressBarEx();
-            toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
+            toolTip1 = new System.Windows.Forms.ToolTip(components);
             toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picGraphics).BeginInit();
             SuspendLayout();
@@ -112,7 +115,7 @@
             // toolStrip1
             // 
             toolStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { btnSettings, toolStripSeparator2, toolStripSeparator3, toolStripSlider1, toolStripSeparator4, toolStripMeter1, toolStripSeparator5, btnYo, toolStripSeparator1, toolStripProgressBar1, toolStripSeparator6 });
+            toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { btnSettings, toolStripSeparator2, toolStripSeparator3, toolStripSlider1, toolStripSeparator4, toolStripMeter1, toolStripSeparator5, btnYo, toolStripSeparator1, toolStripProgressBarEx1, toolStripSeparator6, toolStripProgressBar1, toolStripSeparator7 });
             toolStrip1.Location = new System.Drawing.Point(0, 0);
             toolStrip1.Name = "toolStrip1";
             toolStrip1.Size = new System.Drawing.Size(1225, 43);
@@ -181,11 +184,45 @@
             btnYo.Name = "btnYo";
             btnYo.Size = new System.Drawing.Size(29, 40);
             btnYo.Text = "Yo";
+            btnYo.ToolTipText = "Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo Yo ";
             // 
             // toolStripSeparator1
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
             toolStripSeparator1.Size = new System.Drawing.Size(6, 43);
+            // 
+            // toolStripProgressBarEx1
+            // 
+            toolStripProgressBarEx1.AutoSize = false;
+            toolStripProgressBarEx1.Border = 1;
+            toolStripProgressBarEx1.DrawColor = System.Drawing.Color.LightPink;
+            toolStripProgressBarEx1.ForeColor = System.Drawing.Color.DarkOrange;
+            toolStripProgressBarEx1.MarqueeAnimationSpeed = 100;
+            toolStripProgressBarEx1.Maximum = 100;
+            toolStripProgressBarEx1.Minimum = 0;
+            toolStripProgressBarEx1.Name = "toolStripProgressBarEx1";
+            toolStripProgressBarEx1.Padding = new System.Windows.Forms.Padding(0);
+            toolStripProgressBarEx1.Size = new System.Drawing.Size(100, 40);
+            toolStripProgressBarEx1.Step = 10;
+            toolStripProgressBarEx1.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            toolStripProgressBarEx1.ToolTipText = "Default!!!";
+            // 
+            // toolStripSeparator6
+            // 
+            toolStripSeparator6.Name = "toolStripSeparator6";
+            toolStripSeparator6.Size = new System.Drawing.Size(6, 43);
+            // 
+            // toolStripProgressBar1
+            // 
+            toolStripProgressBar1.Maximum = 20;
+            toolStripProgressBar1.Name = "toolStripProgressBar1";
+            toolStripProgressBar1.Size = new System.Drawing.Size(100, 40);
+            toolStripProgressBar1.Step = 1;
+            // 
+            // toolStripSeparator7
+            // 
+            toolStripSeparator7.Name = "toolStripSeparator7";
+            toolStripSeparator7.Size = new System.Drawing.Size(6, 43);
             // 
             // meterDots
             // 
@@ -330,19 +367,6 @@
             btnYo2.TabIndex = 39;
             btnYo2.UseVisualStyleBackColor = true;
             // 
-            // toolStripProgressBar1
-            // 
-            toolStripProgressBar1.ForeColor = System.Drawing.Color.DarkOrange;
-            toolStripProgressBar1.Name = "toolStripProgressBar1";
-            toolStripProgressBar1.Size = new System.Drawing.Size(100, 40);
-            toolStripProgressBar1.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            toolStripProgressBar1.Value = 10;
-            // 
-            // toolStripSeparator6
-            // 
-            toolStripSeparator6.Name = "toolStripSeparator6";
-            toolStripSeparator6.Size = new System.Drawing.Size(6, 43);
-            // 
             // TestHost
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -406,7 +430,10 @@
         private System.Windows.Forms.ToolStripButton btnYo;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.Button btnYo2;
-        private ToolStripProgressBarEx toolStripProgressBar1;
+        private ToolStripProgressBarEx toolStripProgressBarEx1;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
+        private System.Windows.Forms.ToolTip toolTip1;
+        private System.Windows.Forms.ToolStripProgressBar toolStripProgressBar1;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
     }
 }

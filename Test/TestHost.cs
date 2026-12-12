@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using System.Diagnostics;
 using System.Drawing.Design;
 using System.Text.Json.Serialization;
+using System.Reflection;
 using Ephemera.NBagOfTricks;
 using Ephemera.NBagOfUis;
 
@@ -69,8 +70,54 @@ namespace Ephemera.NBagOfUis.Test
             slider1.Label = "|-|-|";
             slider1.ValueChanged += (_, __) => Tell($"Slider value: {slider1.Value}");
 
-            ///// ProgressBarEx.
-            toolStripProgressBar1.DrawColor = Color.Yellow;
+            ///// ProgressBars.
+            // Ensure tooltips are enabled on the parent strip
+            toolStrip1.ShowItemToolTips = true;
+
+            //toolStripProgressBar1.DrawColor = Color.Yellow;
+            toolStripProgressBar1.MouseMove += (sender, e) =>
+            {
+                var bar = (ToolStripProgressBar)sender!;
+                string newText = $"mmove {e.Location.X}";
+                // Only update if the text actually changed to prevent flickering
+                if (bar.ToolTipText != newText)
+                {
+                    bar.ToolTipText = newText;
+                }
+            };
+
+            toolStripProgressBarEx1.MouseMove += (sender, e) =>
+            {
+                toolStripProgressBarEx1.ToolTipTextEx = $"mmove {e.Location.X}";
+            };
+
+            /*
+            toolStripProgressBarEx1.MouseMove += (object? sender, MouseEventArgs e) =>
+            {
+                var bar = (ToolStripProgressBarEx)sender!;
+                string newText = $"mmove {e.Location.X}";
+                // Only update if the text actually changed to prevent flickering
+                if (bar.ToolTipText != newText)
+                {
+                    bar.ToolTipText = newText;
+                    RefreshToolStripToolTip(bar.Owner, bar.Bounds, newText);
+                }
+            };
+
+            void RefreshToolStripToolTip(ToolStrip parentStrip, Rectangle itemBounds, string text)
+            {
+                if (parentStrip == null) return;
+
+                // Access the internal ToolTip of the ToolStrip/StatusStrip
+                PropertyInfo prop = typeof(ToolStrip).GetProperty("ToolTip", BindingFlags.NonPublic | BindingFlags.Instance);
+                if (prop?.GetValue(parentStrip) is ToolTip toolTip)
+                {
+                    // Re-trigger the tooltip at the current cursor position
+                    var cursorPos = parentStrip.PointToClient(Cursor.Position);
+                    toolTip.Show(text, parentStrip, cursorPos.X, cursorPos.Y + 20);
+                }
+            }
+            */
 
             ///// Property grid.
             Image img = Image.FromFile(@"Files\glyphicons-22-snowflake.png");
@@ -172,6 +219,7 @@ namespace Ephemera.NBagOfUis.Test
             timer1.Interval = 100;
             timer1.Tick += (_, _) =>
             {
+                toolStripProgressBarEx1.Value = toolStripProgressBarEx1.Value % toolStripProgressBarEx1.Maximum + 1;
                 toolStripProgressBar1.Value = toolStripProgressBar1.Value % toolStripProgressBar1.Maximum + 1;
             };
             timer1.Enabled = true;
