@@ -9,7 +9,7 @@ using System.ComponentModel;
 
 namespace Ephemera.NBagOfUis
 {
-    /// <summary>Display types.</summary>  // TODO2 Add damped/vu, peak/hold  >>> NAudio3\src\NAudio.WinForms\Gui\VolumeMeter.cs
+    /// <summary>Display types.</summary>  // TODO Add damped/vu, peak/hold
     public enum MeterType { Linear, Log, ContinuousLine, ContinuousDots }
 
     /// <summary>
@@ -45,7 +45,7 @@ namespace Ephemera.NBagOfUis
 
         /// <summary>How the meter responds.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public MeterType MeterType { get; set; } = MeterType.Linear;
+        public MeterType MeterType { get; set; } = MeterType.Linear
 
         /// <summary>Minimum value. If Log type, this is in db - usually -60;</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -64,11 +64,12 @@ namespace Ephemera.NBagOfUis
         /// <summary>
         /// Basic volume meter.
         /// </summary>
-        public Meter()
+        public Meter(MeterType meterType = MeterType.Linear)
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
             InitializeComponent();
             Name = "Meter";
+            _meterType = meterType;
         }
 
         /// <summary>

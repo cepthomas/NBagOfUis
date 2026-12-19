@@ -12,7 +12,7 @@ namespace Ephemera.NBagOfUis
     /// <summary>
     /// Slider control.
     /// </summary>
-    public class Slider : UserControl //  TODO2 log/db for volume use.  >>> NAudio3\src\NAudio.WinForms\Gui\VolumeSlider.cs
+    public class Slider : UserControl
     {
         #region Fields
         /// <summary>If user resets. This is the first value assigned to Value.</summary>
@@ -58,6 +58,13 @@ namespace Ephemera.NBagOfUis
         public double Minimum
         {
             get { return _minimum; }
+            //  TODO log/db for volume use like meter.
+            // // linear Volume = (float) x / this.Width;
+            // float dbVolume = (1 - (float)x / this.Width) * MinDb;
+            // if (x <= 0)
+            //     Volume = 0;
+            // else
+            //     Volume = (float)Math.Pow(10, dbVolume / 20);
             set { _minimum = value; Rescale(); }
         }
 
