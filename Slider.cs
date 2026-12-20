@@ -9,9 +9,7 @@ using Ephemera.NBagOfTricks;
 
 namespace Ephemera.NBagOfUis
 {
-    /// <summary>
-    /// Slider control.
-    /// </summary>
+    /// <summary>Generic slider control.</summary>
     public class Slider : UserControl
     {
         #region Fields

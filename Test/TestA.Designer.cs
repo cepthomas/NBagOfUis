@@ -34,20 +34,21 @@
             tvInfo = new TextViewer();
             timer1 = new System.Windows.Forms.Timer(components);
             toolStrip1 = new System.Windows.Forms.ToolStrip();
-            toolStripVolumeControl1 = new ToolStripVolumeControl();
+            tsVolCtl = new ToolStripVolumeControl();
             toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
+            tsBtn = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            tsVum = new ToolStripVuMeter();
             toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
-            vuLog = new VuMeter();
+            vuLog = new VolumeMeter();
             slider2 = new Slider();
             pan1 = new Pan();
             pot1 = new Pot();
             btnYo2 = new System.Windows.Forms.Button();
             toolTip1 = new System.Windows.Forms.ToolTip(components);
-            vuLinear = new VuMeter();
+            vuLinear = new VolumeMeter();
             volH = new VolumeControl();
             volV = new VolumeControl();
-            toolStripButton1 = new System.Windows.Forms.ToolStripButton();
-            toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             toolStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -68,31 +69,58 @@
             // toolStrip1
             // 
             toolStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripVolumeControl1, toolStripSeparator4, toolStripSeparator5, toolStripButton1, toolStripSeparator1 });
+            toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { tsVolCtl, toolStripSeparator4, tsBtn, toolStripSeparator1, tsVum, toolStripSeparator5 });
             toolStrip1.Location = new System.Drawing.Point(0, 0);
             toolStrip1.Name = "toolStrip1";
             toolStrip1.Size = new System.Drawing.Size(670, 43);
             toolStrip1.TabIndex = 25;
             toolStrip1.Text = "toolStrip1";
             // 
-            // toolStripVolumeControl1
+            // tsVolCtl
             // 
-            toolStripVolumeControl1.AccessibleName = "toolStripVolumeControl1";
-            toolStripVolumeControl1.AutoSize = false;
-            toolStripVolumeControl1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            toolStripVolumeControl1.DrawColor = System.Drawing.Color.White;
-            toolStripVolumeControl1.Label = "";
-            toolStripVolumeControl1.Maximum = 10D;
-            toolStripVolumeControl1.Minimum = 0D;
-            toolStripVolumeControl1.Name = "toolStripVolumeControl1";
-            toolStripVolumeControl1.Resolution = 0.1D;
-            toolStripVolumeControl1.Size = new System.Drawing.Size(150, 40);
-            toolStripVolumeControl1.Text = "toolStripVolumeControl1";
+            tsVolCtl.AccessibleName = "toolStripVolumeControl1";
+            tsVolCtl.AutoSize = false;
+            tsVolCtl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            tsVolCtl.DrawColor = System.Drawing.Color.White;
+            tsVolCtl.Label = "tsvol";
+            tsVolCtl.Maximum = 10D;
+            tsVolCtl.Minimum = 0D;
+            tsVolCtl.Name = "tsVolCtl";
+            tsVolCtl.Resolution = 0.1D;
+            tsVolCtl.Size = new System.Drawing.Size(150, 40);
+            tsVolCtl.Text = "toolStripVolumeControl1";
             // 
             // toolStripSeparator4
             // 
             toolStripSeparator4.Name = "toolStripSeparator4";
             toolStripSeparator4.Size = new System.Drawing.Size(6, 43);
+            // 
+            // tsBtn
+            // 
+            tsBtn.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            tsBtn.Image = (System.Drawing.Image)resources.GetObject("tsBtn.Image");
+            tsBtn.ImageTransparentColor = System.Drawing.Color.Magenta;
+            tsBtn.Name = "tsBtn";
+            tsBtn.Size = new System.Drawing.Size(29, 40);
+            tsBtn.Text = "toolStripButton1";
+            // 
+            // toolStripSeparator1
+            // 
+            toolStripSeparator1.Name = "toolStripSeparator1";
+            toolStripSeparator1.Size = new System.Drawing.Size(6, 43);
+            // 
+            // tsVum
+            // 
+            tsVum.AutoSize = false;
+            tsVum.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            tsVum.DrawColor = System.Drawing.Color.White;
+            tsVum.Label = "tsvum";
+            tsVum.Maximum = 100D;
+            tsVum.MeterType = VuMeterType.Linear;
+            tsVum.Minimum = 0D;
+            tsVum.Name = "tsVum";
+            tsVum.Size = new System.Drawing.Size(150, 40);
+            tsVum.Text = "toolStripVuMeter1";
             // 
             // toolStripSeparator5
             // 
@@ -132,6 +160,7 @@
             // pan1
             // 
             pan1.BackColor = System.Drawing.Color.LightSalmon;
+            pan1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             pan1.DrawColor = System.Drawing.Color.White;
             pan1.Location = new System.Drawing.Point(31, 347);
             pan1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -156,7 +185,7 @@
             // 
             // btnYo2
             // 
-            btnYo2.Location = new System.Drawing.Point(1019, 719);
+            btnYo2.Location = new System.Drawing.Point(537, 46);
             btnYo2.Name = "btnYo2";
             btnYo2.Size = new System.Drawing.Size(46, 46);
             btnYo2.TabIndex = 39;
@@ -178,6 +207,7 @@
             // 
             // volH
             // 
+            volH.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             volH.DrawColor = System.Drawing.Color.White;
             volH.Label = "volH";
             volH.Location = new System.Drawing.Point(167, 75);
@@ -191,6 +221,7 @@
             // 
             // volV
             // 
+            volV.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             volV.DrawColor = System.Drawing.Color.White;
             volV.Label = "volV";
             volV.Location = new System.Drawing.Point(208, 150);
@@ -201,20 +232,6 @@
             volV.Resolution = 0.1D;
             volV.Size = new System.Drawing.Size(45, 149);
             volV.TabIndex = 42;
-            // 
-            // toolStripButton1
-            // 
-            toolStripButton1.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            toolStripButton1.Image = (System.Drawing.Image)resources.GetObject("toolStripButton1.Image");
-            toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
-            toolStripButton1.Name = "toolStripButton1";
-            toolStripButton1.Size = new System.Drawing.Size(29, 40);
-            toolStripButton1.Text = "toolStripButton1";
-            // 
-            // toolStripSeparator1
-            // 
-            toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new System.Drawing.Size(6, 43);
             // 
             // TestA
             // 
@@ -242,23 +259,22 @@
         #endregion
 
         private TextViewer tvInfo;
-        private VuMeter vuLog;
+        private VolumeMeter vuLog;
         private Slider slider2;
         private Pan pan1;
         private Pot pot1;
-        private ToolStripVolumeControl toolStripVolumeControl1;
-        private ToolStripVuMeter toolStripVuMeter1;
-
-        private System.Windows.Forms.Timer timer1;
-        private System.Windows.Forms.ToolStrip toolStrip1;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
+        private VolumeMeter vuLinear;
         private System.Windows.Forms.Button btnYo2;
-        private System.Windows.Forms.ToolTip toolTip1;
-        private System.Windows.Forms.ToolStripButton toolStripButton1;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-        private VuMeter vuLinear;
         private VolumeControl volH;
         private VolumeControl volV;
+        private System.Windows.Forms.ToolStrip toolStrip1;
+        private System.Windows.Forms.ToolStripButton tsBtn;
+        private ToolStripVolumeControl tsVolCtl;
+        private ToolStripVuMeter tsVum;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.Timer timer1;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }

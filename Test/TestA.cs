@@ -1,8 +1,10 @@
-﻿using System;
+﻿using Ephemera.NBagOfTricks;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Text;
 using System.Windows.Forms;
 
@@ -15,32 +17,45 @@ namespace Ephemera.NBagOfUis.Test
             SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor, true);
             InitializeComponent();
 
+            var sdir = MiscUtils.GetSourcePath();
+            var inputDir = Path.Join(sdir, "files");
+            var outputDir = Path.Join(sdir, "out");
 
-
-            ///// Text viewer.
+            // Text viewer.
             tvInfo.BackColor = Color.Wheat;
             tvInfo.Prompt = ">";
-            tvInfo.Matchers =
-            [
-                new("50", FgColor: Color.Red),
-                new("55", FgColor: Color.Green, BgColor: Color.AliceBlue),
-                new("60", BgColor: Color.LightBlue),
-                new("ClickGrid", BgColor: Color.LightGreen),
-                //new("65", FgColor: Color.Green, WholeLine: false)
-            ];
 
+            // Init controls.
+            var bmp = (Bitmap)Image.FromFile(Path.Join(inputDir, "glyphicons-22-snowflake.png")); // 26x26
+            btnYo2.Image = bmp;
+            tsBtn.Image = bmp;
 
+            // min -> max  0 -> 100
             pot1.ValueChanged += (_, __) => Tell($"pot1:{pot1.Value}");
-            //pan -1 -> 1
+            // -1 -> 1
             pan1.ValueChanged += (_, __) => vuLog.AddValue(pan1.Value * 50.0 + 50.0);
+
+
             // sl1 0 -> 100
-//            slider1.ValueChanged += (_, __) => meterLinear.AddValue(slider1.Value);
+            //            slider1.ValueChanged += (_, __) => meterLinear.AddValue(slider1.Value);
             // sl2 2 -> 19
-//            slider2.ValueChanged += (_, __) => meterDots.AddValue(slider2.Value);
+            //            slider2.ValueChanged += (_, __) => meterDots.AddValue(slider2.Value);
             //
-//            toolStripSlider1.ValueChanged += (_, __) => Tell($"toolStripSlider1:{toolStripSlider1.Value}");
+            //            toolStripSlider1.ValueChanged += (_, __) => Tell($"toolStripSlider1:{toolStripSlider1.Value}");
             //
-//            pan1.ValueChanged += (_, __) => toolStripMeter1.AddValue(pan1.Value * 50.0 + 50.0);
+            //            pan1.ValueChanged += (_, __) => toolStripMeter1.AddValue(pan1.Value * 50.0 + 50.0);
+
+            // private VuMeter vuLog;
+            // private VuMeter vuLinear;
+            // private VolumeControl volH;
+            // private VolumeControl volV;
+
+            // private Slider slider2;
+            // private Button btnYo2;
+
+            // private ToolStripButton tsBtn;
+            // private ToolStripVolumeControl tsVolCtl;
+            // private ToolStripVuMeter tsVum;
 
 
             ///// Go-go-go.
@@ -54,13 +69,13 @@ namespace Ephemera.NBagOfUis.Test
 
         }
 
+        /// <summary>
+        /// Hey!!
+        /// </summary>
+        /// <param name="msg"></param>
         void Tell(string msg)
         {
             tvInfo.Append(msg);
         }
-
-
-
-
     }
 }

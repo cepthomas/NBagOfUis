@@ -6,20 +6,36 @@ using System.Windows.Forms;
 using System.Windows.Forms.Design;
 using Ephemera.NBagOfTricks;
 
+// Audio taper (logarithmic / A-curve) pots change resistance on a curve to match
+// how human ears perceive loudness, while linear taper (B-curve) pots change resistance at
+// a steady, even rate across the knob's turn.
+// https://eepower.com/resistor-guide/resistor-types/potentiometer-taper/#
+
+
+// Common Fader Tapers
+// Logarithmic (Audio) Taper (Code: A): The standard for analog channel and master faders.
+// It spreads out the physical travel near the top of the fader (around the 0 dB unity gain mark)
+// so small physical movements produce tiny, accurate volume tweaks. Toward the bottom of the track,
+// the volume drops off rapidly down to -∞ dB.
+// Linear Taper (Code: B): Resistance changes at a constant rate per millimeter of physical travel.
+// On an analog audio fader, this feels "bunchy"—almost all the noticeable volume change happens in
+// the bottom fraction of the throw, making fine mix adjustments near 0 dB difficult. However,
+// linear faders are standard on digital consoles, VCA faders, and DAW controllers, where the
+// hardware simply reads a linear voltage and the software or VCA chip applies a custom logarithmic
+// dB curve digitally.
+
 
 namespace Ephemera.NBagOfUis
 {
-    /// <summary>Display types.</summary>  // TODO Add damped/vu, peak/hold
-    public enum VuMeterType { Linear, Log }
+    /// <summary>Display types.</summary>
+    public enum VolumeMeterType { Linear, Log }
 
-    /// <summary>
-    /// Implements a volume meter.
-    /// </summary>
-    public class VuMeter : UserControl
+    /// <summary>Implements a volume meter.</summary>
+    public class VolumeMeter : UserControl
     {
         #region Fields
         /// <summary>Storage.</summary>
-        double[] _buff = Array.Empty<double>();
+        double[] _buff = [];
 
         /// <summary>Storage.</summary>
         int _buffIndex = 0;
@@ -45,7 +61,7 @@ namespace Ephemera.NBagOfUis
 
         /// <summary>How the meter responds.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public VuMeterType MeterType { get; set; } = VuMeterType.Linear;
+        public VolumeMeterType MeterType { get; set; } = VolumeMeterType.Linear;
 
         /// <summary>Minimum value. If Log type, this is in db - usually -60;</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -64,11 +80,20 @@ namespace Ephemera.NBagOfUis
         /// <summary>
         /// Basic volume meter.
         /// </summary>
-        public VuMeter()
+        public VolumeMeter()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
             InitializeComponent();
             Name = "VuMeter";
+
+            int buffSize = 16;
+            _buff = new double[buffSize];
+            for (int i = 0; i < buffSize; i++)
+            {
+                _buff[i] = Minimum;
+            }
+            _buffIndex = 0;
+
         }
 
         /// <summary>
@@ -91,43 +116,29 @@ namespace Ephemera.NBagOfUis
         /// </summary>
         private void InitializeComponent()
         {
-            this.SuspendLayout();
-            this.Name = "VuMeter";
-            this.Size = new System.Drawing.Size(150, 30);
-            this.ResumeLayout(false);
+            SuspendLayout();
+            Name = "VuMeter";
+            Size = new(150, 30);
+            ResumeLayout(false);
         }
         #endregion
 
         #region Public functions
         /// <summary>
-        /// Add a new data point. If Log, this will convert for you.
+        /// Add a new data point.
         /// </summary>
         /// <param name="val"></param>
         public void AddValue(double val)
         {
-            // Sometimes when you minimize, samples can be set to 0.
+            // Sometimes when minimize, samples can be set to 0.
             if (_buff.Length != 0)
             {
-                switch (MeterType)
-                {
-                    case VuMeterType.Log:
-                        double db = MathUtils.Constrain(20 * Math.Log10(val), Minimum, Maximum);
-                        _buff[0] = db;
-                        break;
+                double newval = MeterType == VolumeMeterType.Log ? 20 * Math.Log10(val) : val;
 
-                    case VuMeterType.Linear:
-                        double lval = MathUtils.Constrain(val, Minimum, Maximum);
-                        _buff[0] = lval;
-                        break;
-
-                    //case MeterType.ContinuousLine:
-                    //case MeterType.ContinuousDots:
-                    //    // Bump ring index.
-                    //    _buffIndex++;
-                    //    _buffIndex %= _buff.Length;
-                    //    _buff[_buffIndex] = MathUtils.Constrain(val, Minimum, Maximum);
-                    //    break;
-                }
+                // Store the new value in the ring buffer.
+                _buffIndex++;
+                _buffIndex %= _buff.Length;
+                _buff[_buffIndex] = MathUtils.Constrain(newval, Minimum, Maximum);
 
                 Invalidate();
             }
@@ -143,48 +154,27 @@ namespace Ephemera.NBagOfUis
             pe.Graphics.Clear(BackColor);
 
             // Draw data.
-            switch (MeterType)
+
+            // TODO1 averaging, damping, peak/hold. For now, simple average.
+            double sum = 0;
+
+            for (int i = 0; i < _buff.Length; i++)
             {
-                case VuMeterType.Log:
-                case VuMeterType.Linear:
-                    double percent = _buff.Length > 0 ? (_buff[0] - Minimum) / (Maximum - Minimum) : 0;
+                sum += Math.Abs(_buff[i]);
+            }
+            double percent = (sum / _buff.Length - Minimum) / (Maximum - Minimum);
 
-                    if (Orientation == Orientation.Horizontal)
-                    {
-                        int w = (int)(ClientRectangle.Width * percent);
-                        int h = ClientRectangle.Height;
-                        pe.Graphics.FillRectangle(_brush, 0, 0, w, h);
-                    }
-                    else
-                    {
-                        int w = ClientRectangle.Width;
-                        int h = (int)(ClientRectangle.Height * percent);
-                        pe.Graphics.FillRectangle(_brush, 0, Height - h, w, h);
-                    }
-                    break;
-
-                //case MeterType.ContinuousLine:
-                //case MeterType.ContinuousDots:
-                //    for (int i = 0; i < _buff.Length; i++)
-                //    {
-                //        int index = _buffIndex - i;
-                //        index = index < 0 ? index + _buff.Length : index;
-
-                //        double val = _buff[index];
-
-                //        // Draw data point.
-                //        double y = MathUtils.Map(val, Minimum, Maximum, ClientRectangle.Height, 0);
-
-                //        if (MeterType == MeterType.ContinuousLine)
-                //        {
-                //            pe.Graphics.DrawLine(_pen, (float)i, (float)y, (float)i, ClientRectangle.Height);
-                //        }
-                //        else
-                //        {
-                //            pe.Graphics.FillRectangle(_brush, (float)i, (float)y, 2, 2);
-                //        }
-                //    }
-                //    break;
+            if (Orientation == Orientation.Horizontal)
+            {
+                int w = (int)(ClientRectangle.Width * percent);
+                int h = ClientRectangle.Height;
+                pe.Graphics.FillRectangle(_brush, 0, 0, w, h);
+            }
+            else
+            {
+                int w = ClientRectangle.Width;
+                int h = (int)(ClientRectangle.Height * percent);
+                pe.Graphics.FillRectangle(_brush, 0, Height - h, w, h);
             }
 
             if (Label.Length > 0)
@@ -192,22 +182,6 @@ namespace Ephemera.NBagOfUis
                 Rectangle r = new(ClientRectangle.X, ClientRectangle.Y, ClientRectangle.Width, ClientRectangle.Height / 2);
                 pe.Graphics.DrawString(Label, Font, Brushes.Black, r, _format);
             }
-        }
-
-        /// <summary>
-        /// Update drawing area.
-        /// </summary>
-        protected override void OnResize(EventArgs e)
-        {
-            int buffSize = Width;
-            _buff = new double[buffSize];
-            for(int i = 0; i < buffSize; i++)
-            {
-                _buff[i] = Minimum;
-            }
-            _buffIndex = 0;
-            Invalidate();
-            base.OnResize(e);
         }
         #endregion
     }
@@ -219,7 +193,7 @@ namespace Ephemera.NBagOfUis
     {
         #region Fields
         /// <summary>Contained control.</summary>
-        readonly VuMeter _meter;
+        readonly VolumeMeter _meter;
         #endregion
 
         #region Properties mapped to contained control
@@ -233,7 +207,7 @@ namespace Ephemera.NBagOfUis
 
         /// <summary>How the meter responds.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public VuMeterType MeterType { get { return _meter.MeterType; } set { _meter.MeterType = value; } }
+        public VolumeMeterType MeterType { get { return _meter.MeterType; } set { _meter.MeterType = value; } }
 
         /// <summary>Minimum Value of the slider.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -251,16 +225,16 @@ namespace Ephemera.NBagOfUis
         /// <summary>
         /// Make one.
         /// </summary>
-        public ToolStripVuMeter() : base(new Meter())
+        public ToolStripVuMeter() : base(new VolumeMeter())
         {
-            _meter = (VuMeter)Control;
+            _meter = (VolumeMeter)Control;
             AutoSize = false;
             Width = _meter.Width;
             _meter.Orientation = Orientation.Horizontal;
         }
 
         /// <summary>
-        /// Add a new data point. If Log, this will convert for you.
+        /// Add a new data point.
         /// </summary>
         /// <param name="val"></param>
         public void AddValue(double val) { _meter.AddValue(val); }
