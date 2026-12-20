@@ -6,29 +6,29 @@ using System.Windows.Forms;
 using System.Windows.Forms.Design;
 using Ephemera.NBagOfTricks;
 
-// Audio taper (logarithmic / A-curve) pots change resistance on a curve to match
-// how human ears perceive loudness, while linear taper (B-curve) pots change resistance at
-// a steady, even rate across the knob's turn.
-// https://eepower.com/resistor-guide/resistor-types/potentiometer-taper/#
-
-
-// Common Fader Tapers
-// Logarithmic (Audio) Taper (Code: A): The standard for analog channel and master faders.
-// It spreads out the physical travel near the top of the fader (around the 0 dB unity gain mark)
-// so small physical movements produce tiny, accurate volume tweaks. Toward the bottom of the track,
-// the volume drops off rapidly down to -∞ dB.
-// Linear Taper (Code: B): Resistance changes at a constant rate per millimeter of physical travel.
-// On an analog audio fader, this feels "bunchy"—almost all the noticeable volume change happens in
-// the bottom fraction of the throw, making fine mix adjustments near 0 dB difficult. However,
-// linear faders are standard on digital consoles, VCA faders, and DAW controllers, where the
-// hardware simply reads a linear voltage and the software or VCA chip applies a custom logarithmic
-// dB curve digitally.
 
 
 namespace Ephemera.NBagOfUis
 {
     /// <summary>Display types.</summary>
-    public enum VolumeMeterType { Linear, Log }
+    public enum TaperXX { Linear, Log }
+
+    // Audio taper (logarithmic / A-curve) pots change resistance on a curve to match
+    // how human ears perceive loudness, while linear taper (B-curve) pots change resistance at
+    // a steady, even rate across the knob's turn.
+    // https://eepower.com/resistor-guide/resistor-types/potentiometer-taper/#
+    //
+    // Common Fader Tapers
+    // Logarithmic (Audio) Taper (Code: A): The standard for analog channel and master faders.
+    // It spreads out the physical travel near the top of the fader (around the 0 dB unity gain mark)
+    // so small physical movements produce tiny, accurate volume tweaks. Toward the bottom of the track,
+    // the volume drops off rapidly down to -∞ dB.
+    // Linear Taper (Code: B): Resistance changes at a constant rate per millimeter of physical travel.
+    // On an analog audio fader, this feels "bunchy"—almost all the noticeable volume change happens in
+    // the bottom fraction of the throw, making fine mix adjustments near 0 dB difficult. However,
+    // linear faders are standard on digital consoles, VCA faders, and DAW controllers, where the
+    // hardware simply reads a linear voltage and the software or VCA chip applies a custom logarithmic
+    // dB curve digitally.
 
     /// <summary>Implements a volume meter.</summary>
     public class VolumeMeter : UserControl
@@ -61,7 +61,7 @@ namespace Ephemera.NBagOfUis
 
         /// <summary>How the meter responds.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public VolumeMeterType MeterType { get; set; } = VolumeMeterType.Linear;
+        public TaperXX MeterType { get; set; } = TaperXX.Linear;
 
         /// <summary>Minimum value. If Log type, this is in db - usually -60;</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -133,7 +133,7 @@ namespace Ephemera.NBagOfUis
             // Sometimes when minimize, samples can be set to 0.
             if (_buff.Length != 0)
             {
-                double newval = MeterType == VolumeMeterType.Log ? 20 * Math.Log10(val) : val;
+                double newval = MeterType == TaperXX.Log ? 20 * Math.Log10(val) : val;
 
                 // Store the new value in the ring buffer.
                 _buffIndex++;
@@ -207,7 +207,7 @@ namespace Ephemera.NBagOfUis
 
         /// <summary>How the meter responds.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public VolumeMeterType MeterType { get { return _meter.MeterType; } set { _meter.MeterType = value; } }
+        public TaperXX MeterType { get { return _meter.MeterType; } set { _meter.MeterType = value; } }
 
         /// <summary>Minimum Value of the slider.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]

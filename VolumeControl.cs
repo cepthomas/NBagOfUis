@@ -10,7 +10,7 @@ using Ephemera.NBagOfTricks;
 namespace Ephemera.NBagOfUis
 {
     /// <summary>
-    /// VolumeControl control.
+    /// Volume control.
     /// </summary>
     public class VolumeControl : UserControl
     {

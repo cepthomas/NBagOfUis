@@ -116,7 +116,7 @@
             tsVum.DrawColor = System.Drawing.Color.White;
             tsVum.Label = "tsvum";
             tsVum.Maximum = 100D;
-            tsVum.MeterType = VuMeterType.Linear;
+            tsVum.MeterType = TaperXX.Linear;
             tsVum.Minimum = 0D;
             tsVum.Name = "tsVum";
             tsVum.Size = new System.Drawing.Size(150, 40);
@@ -134,7 +134,7 @@
             vuLog.Label = "log";
             vuLog.Location = new System.Drawing.Point(415, 106);
             vuLog.Maximum = 100D;
-            vuLog.MeterType = VuMeterType.Log;
+            vuLog.MeterType = TaperXX.Log;
             vuLog.Minimum = 0D;
             vuLog.Name = "vuLog";
             vuLog.Orientation = System.Windows.Forms.Orientation.Vertical;
@@ -180,7 +180,7 @@
             pot1.Resolution = 5D;
             pot1.Size = new System.Drawing.Size(122, 107);
             pot1.TabIndex = 31;
-            pot1.Taper = Taper.Linear;
+            pot1.PotTaper = Pot.Taper.Linear;
             pot1.Value = 50D;
             // 
             // btnYo2
@@ -198,7 +198,7 @@
             vuLinear.Label = "linHor";
             vuLinear.Location = new System.Drawing.Point(379, 332);
             vuLinear.Maximum = 100D;
-            vuLinear.MeterType = VuMeterType.Linear;
+            vuLinear.MeterType = TaperXX.Linear;
             vuLinear.Minimum = 0D;
             vuLinear.Name = "vuLinear";
             vuLinear.Orientation = System.Windows.Forms.Orientation.Horizontal;

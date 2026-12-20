@@ -10,12 +10,12 @@ using Ephemera.NBagOfTricks;
 namespace Ephemera.NBagOfUis
 {
     /// <summary>Display types.</summary>
-    public enum SimpleMeterType { Linear, ContinuousLine, ContinuousDots }
+    public enum MeterType { Linear, ContinuousLine, ContinuousDots }
 
     /// <summary>
     /// Implements a rudimentary meter for data display - not best for audio.
     /// </summary>
-    public class SimpleMeter : UserControl
+    public class Meter : UserControl
     {
         #region Fields
         /// <summary>Storage.</summary>
@@ -45,7 +45,7 @@ namespace Ephemera.NBagOfUis
 
         /// <summary>How the meter responds.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public SimpleMeterType MeterType { get; set; } = SimpleMeterType.Linear;
+        public MeterType MeterType { get; set; } = MeterType.Linear;
 
         /// <summary>Minimum value. If Log type, this is in db - usually -60;</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -64,11 +64,11 @@ namespace Ephemera.NBagOfUis
         /// <summary>
         /// Basic meter.
         /// </summary>
-        public SimpleMeter()
+        public Meter()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
             InitializeComponent();
-            Name = "SimpleMeter";
+            Name = "Meter";
         }
 
         /// <summary>
@@ -113,13 +113,13 @@ namespace Ephemera.NBagOfUis
             {
                 switch (MeterType)
                 {
-                    case SimpleMeterType.Linear:
+                    case MeterType.Linear:
                         double lval = MathUtils.Constrain(val, Minimum, Maximum);
                         _buff[0] = lval;
                         break;
 
-                    case SimpleMeterType.ContinuousLine:
-                    case SimpleMeterType.ContinuousDots:
+                    case MeterType.ContinuousLine:
+                    case MeterType.ContinuousDots:
                         // Bump ring index.
                         _buffIndex++;
                         _buffIndex %= _buff.Length;
@@ -143,7 +143,7 @@ namespace Ephemera.NBagOfUis
             // Draw data.
             switch (MeterType)
             {
-                case SimpleMeterType.Linear:
+                case MeterType.Linear:
                     double percent = _buff.Length > 0 ? (_buff[0] - Minimum) / (Maximum - Minimum) : 0;
 
                     if (Orientation == Orientation.Horizontal)
@@ -160,8 +160,8 @@ namespace Ephemera.NBagOfUis
                     }
                     break;
 
-                case SimpleMeterType.ContinuousLine:
-                case SimpleMeterType.ContinuousDots:
+                case MeterType.ContinuousLine:
+                case MeterType.ContinuousDots:
                     for (int i = 0; i < _buff.Length; i++)
                     {
                         int index = _buffIndex - i;
@@ -172,7 +172,7 @@ namespace Ephemera.NBagOfUis
                         // Draw data point.
                         double y = MathUtils.Map(val, Minimum, Maximum, ClientRectangle.Height, 0);
 
-                        if (MeterType == SimpleMeterType.ContinuousLine)
+                        if (MeterType == MeterType.ContinuousLine)
                         {
                             pe.Graphics.DrawLine(_pen, (float)i, (float)y, (float)i, ClientRectangle.Height);
                         }
@@ -216,7 +216,7 @@ namespace Ephemera.NBagOfUis
     {
         #region Fields
         /// <summary>Contained control.</summary>
-        readonly SimpleMeter _meter;
+        readonly Meter _meter;
         #endregion
 
         #region Properties mapped to contained control
@@ -230,7 +230,7 @@ namespace Ephemera.NBagOfUis
 
         /// <summary>How the meter responds.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public SimpleMeterType MeterType { get { return _meter.MeterType; } set { _meter.MeterType = value; } }
+        public MeterType MeterType { get { return _meter.MeterType; } set { _meter.MeterType = value; } }
 
         /// <summary>Minimum Value of the slider.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -248,9 +248,9 @@ namespace Ephemera.NBagOfUis
         /// <summary>
         /// Make one.
         /// </summary>
-        public ToolStripMeter() : base(new SimpleMeter())
+        public ToolStripMeter() : base(new Meter())
         {
-            _meter = (SimpleMeter)Control;
+            _meter = (Meter)Control;
             AutoSize = false;
             Width = _meter.Width;
             _meter.Orientation = Orientation.Horizontal;

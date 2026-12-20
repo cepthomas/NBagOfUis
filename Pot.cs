@@ -12,14 +12,14 @@ using Ephemera.NBagOfTricks;
 
 namespace Ephemera.NBagOfUis
 {
-    /// <summary></summary>
-    public enum Taper { Linear, Log }
-
     /// <summary>
     /// Control potentiometer.
     /// </summary>
     public partial class Pot : UserControl
     {
+        /// <summary></summary>
+        public enum Taper { Linear, Log }
+
         #region Fields
         /// <summary>If user resets. This is the first value assigned to Value.</summary>
         double _resetVal = double.NaN;
@@ -58,7 +58,7 @@ namespace Ephemera.NBagOfUis
 
         /// <summary>Taper.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public Taper Taper { get; set; } = Taper.Linear;
+        public Taper PotTaper { get; set; } = Taper.Linear;
 
         /// <summary>Per step resolution of this pot.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -170,9 +170,9 @@ namespace Ephemera.NBagOfUis
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             e.Graphics.DrawArc(_pen, new(diameter / -2, diameter / -2, diameter, diameter), 135, 270);
 
-            double val = Taper == Taper.Log ? Math.Log10(_value) : _value;
-            double min = Taper == Taper.Log ? Math.Log10(_minimum) : _minimum;
-            double max = Taper == Taper.Log ? Math.Log10(_maximum) : _maximum;
+            double val = PotTaper == Taper.Log ? Math.Log10(_value) : _value;
+            double min = PotTaper == Taper.Log ? Math.Log10(_minimum) : _minimum;
+            double max = PotTaper == Taper.Log ? Math.Log10(_maximum) : _maximum;
             double percent = (val - min) / (max - min);
 
             double degrees = 135 + (percent * 270);
@@ -222,11 +222,11 @@ namespace Ephemera.NBagOfUis
 
                 double oldval = Value;
                 //double val = Taper == Taper.Log ? Math.Log10(_value) : _value;
-                double min = Taper == Taper.Log ? Math.Log10(_minimum) : _minimum;
-                double max = Taper == Taper.Log ? Math.Log10(_maximum) : _maximum;
+                double min = PotTaper == Taper.Log ? Math.Log10(_minimum) : _minimum;
+                double max = PotTaper == Taper.Log ? Math.Log10(_maximum) : _maximum;
                 double delta = (max - min) * (ydiff / 100.0);
                 double newValue = MathUtils.Constrain(_beginDragValue + delta, min, max, _resolution);
-                Value = Taper == Taper.Log ? Math.Pow(newValue, 10) : newValue;
+                Value = PotTaper == Taper.Log ? Math.Pow(newValue, 10) : newValue;
 
                 if (oldval != Value)
                 {
