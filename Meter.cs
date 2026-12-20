@@ -1,19 +1,19 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using System.Windows.Forms.Design;
 using Ephemera.NBagOfTricks;
-using System.ComponentModel;
 
 
 namespace Ephemera.NBagOfUis
 {
-    /// <summary>Display types.</summary>  // TODO Add damped/vu, peak/hold
-    public enum MeterType { Linear, Log, ContinuousLine, ContinuousDots }
+    /// <summary>Display types.</summary>
+    public enum MeterType { Linear, ContinuousLine, ContinuousDots }
 
     /// <summary>
-    /// Implements a rudimentary volume meter.
+    /// Implements a rudimentary meter for data display - not best for audio.
     /// </summary>
     public class Meter : UserControl
     {
@@ -45,7 +45,7 @@ namespace Ephemera.NBagOfUis
 
         /// <summary>How the meter responds.</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public MeterType MeterType { get; set; } = MeterType.Linear
+        public MeterType MeterType { get; set; } = MeterType.Linear;
 
         /// <summary>Minimum value. If Log type, this is in db - usually -60;</summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -62,14 +62,13 @@ namespace Ephemera.NBagOfUis
 
         #region Lifecycle
         /// <summary>
-        /// Basic volume meter.
+        /// Basic meter.
         /// </summary>
-        public Meter(MeterType meterType = MeterType.Linear)
+        public Meter()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
             InitializeComponent();
             Name = "Meter";
-            _meterType = meterType;
         }
 
         /// <summary>
@@ -104,7 +103,7 @@ namespace Ephemera.NBagOfUis
 
         #region Public functions
         /// <summary>
-        /// Add a new data point. If Log, this will convert for you.
+        /// Add a new data point.
         /// </summary>
         /// <param name="val"></param>
         public void AddValue(double val)
@@ -114,11 +113,6 @@ namespace Ephemera.NBagOfUis
             {
                 switch (MeterType)
                 {
-                    case MeterType.Log:
-                        double db = MathUtils.Constrain(20 * Math.Log10(val), Minimum, Maximum);
-                        _buff[0] = db;
-                        break;
-
                     case MeterType.Linear:
                         double lval = MathUtils.Constrain(val, Minimum, Maximum);
                         _buff[0] = lval;
@@ -149,7 +143,6 @@ namespace Ephemera.NBagOfUis
             // Draw data.
             switch (MeterType)
             {
-                case MeterType.Log:
                 case MeterType.Linear:
                     double percent = _buff.Length > 0 ? (_buff[0] - Minimum) / (Maximum - Minimum) : 0;
 

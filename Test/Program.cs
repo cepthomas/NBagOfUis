@@ -29,7 +29,8 @@ namespace Ephemera.NBagOfUis.Test
 
             try
             {
-                var host = new TestHost();
+                //var host = new TestHost();
+                var host = new TestA();
                 Application.Run(host);
             }
             catch (Exception ex)

@@ -171,18 +171,12 @@ namespace Ephemera.NBagOfUis.Test
 
             ///// Other stuff.
             btnSettings.Click += (_, __) => EditSettings();
-            // pot1 0 -> 100
-            pot1.ValueChanged += (_, __) => Tell($"pot1:{pot1.Value}");
-            //pan -1 -> 1
-            pan1.ValueChanged += (_, __) => meterLog.AddValue(pan1.Value * 50.0 + 50.0);
             // sl1 0 -> 100
             slider1.ValueChanged += (_, __) => meterLinear.AddValue(slider1.Value);
             // sl2 2 -> 19
             slider2.ValueChanged += (_, __) => meterDots.AddValue(slider2.Value);
             //
             toolStripSlider1.ValueChanged += (_, __) => Tell($"toolStripSlider1:{toolStripSlider1.Value}");
-            //
-            pan1.ValueChanged += (_, __) => toolStripMeter1.AddValue(pan1.Value * 50.0 + 50.0);
 
             /////// Graphics.
             string inputDir;

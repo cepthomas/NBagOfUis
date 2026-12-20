@@ -49,19 +49,16 @@
             toolStripProgressBar1 = new System.Windows.Forms.ToolStripProgressBar();
             toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             meterDots = new Meter();
-            meterLog = new Meter();
             meterLinear = new Meter();
             slider2 = new Slider();
-            pan1 = new Pan();
-            pot1 = new Pot();
             filTree = new FilTree();
             choicer = new ChoiceSelector();
             optionsEd = new OptionsEditor();
             btnDump = new System.Windows.Forms.Button();
             dropDownButton1 = new DropDownButton();
             picGraphics = new System.Windows.Forms.PictureBox();
-            btnYo2 = new System.Windows.Forms.Button();
             toolTip1 = new System.Windows.Forms.ToolTip(components);
+            btnYo2 = new System.Windows.Forms.Button();
             toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picGraphics).BeginInit();
             SuspendLayout();
@@ -109,7 +106,7 @@
             slider1.Name = "slider1";
             slider1.Orientation = System.Windows.Forms.Orientation.Horizontal;
             slider1.Resolution = 0.1D;
-            slider1.Size = new System.Drawing.Size(197, 51);
+            slider1.Size = new System.Drawing.Size(197, 38);
             slider1.TabIndex = 23;
             // 
             // toolStrip1
@@ -238,26 +235,12 @@
             meterDots.Size = new System.Drawing.Size(197, 63);
             meterDots.TabIndex = 26;
             // 
-            // meterLog
-            // 
-            meterLog.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            meterLog.DrawColor = System.Drawing.Color.OrangeRed;
-            meterLog.Label = "log";
-            meterLog.Location = new System.Drawing.Point(1017, 354);
-            meterLog.Maximum = 100D;
-            meterLog.MeterType = MeterType.Log;
-            meterLog.Minimum = 0D;
-            meterLog.Name = "meterLog";
-            meterLog.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            meterLog.Size = new System.Drawing.Size(197, 59);
-            meterLog.TabIndex = 27;
-            // 
             // meterLinear
             // 
             meterLinear.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             meterLinear.DrawColor = System.Drawing.Color.DarkOrange;
             meterLinear.Label = "linear";
-            meterLinear.Location = new System.Drawing.Point(1017, 420);
+            meterLinear.Location = new System.Drawing.Point(1016, 354);
             meterLinear.Maximum = 100D;
             meterLinear.MeterType = MeterType.Linear;
             meterLinear.Minimum = 0D;
@@ -277,35 +260,10 @@
             slider2.Maximum = 10D;
             slider2.Minimum = 0D;
             slider2.Name = "slider2";
-            slider2.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            slider2.Orientation = System.Windows.Forms.Orientation.Vertical;
             slider2.Resolution = 0.1D;
-            slider2.Size = new System.Drawing.Size(67, 163);
+            slider2.Size = new System.Drawing.Size(44, 163);
             slider2.TabIndex = 29;
-            // 
-            // pan1
-            // 
-            pan1.BackColor = System.Drawing.Color.LightSalmon;
-            pan1.DrawColor = System.Drawing.Color.White;
-            pan1.Location = new System.Drawing.Point(1092, 229);
-            pan1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            pan1.Name = "pan1";
-            pan1.Size = new System.Drawing.Size(122, 46);
-            pan1.TabIndex = 30;
-            // 
-            // pot1
-            // 
-            pot1.DrawColor = System.Drawing.Color.Black;
-            pot1.Label = "???";
-            pot1.Location = new System.Drawing.Point(1092, 112);
-            pot1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            pot1.Maximum = 100D;
-            pot1.Minimum = 0D;
-            pot1.Name = "pot1";
-            pot1.Resolution = 5D;
-            pot1.Size = new System.Drawing.Size(122, 107);
-            pot1.TabIndex = 31;
-            pot1.Taper = Taper.Linear;
-            pot1.Value = 50D;
             // 
             // filTree
             // 
@@ -353,7 +311,7 @@
             // picGraphics
             // 
             picGraphics.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            picGraphics.Location = new System.Drawing.Point(1017, 495);
+            picGraphics.Location = new System.Drawing.Point(1018, 419);
             picGraphics.Name = "picGraphics";
             picGraphics.Size = new System.Drawing.Size(196, 210);
             picGraphics.TabIndex = 38;
@@ -361,9 +319,9 @@
             // 
             // btnYo2
             // 
-            btnYo2.Location = new System.Drawing.Point(1019, 719);
+            btnYo2.Location = new System.Drawing.Point(1092, 112);
             btnYo2.Name = "btnYo2";
-            btnYo2.Size = new System.Drawing.Size(46, 46);
+            btnYo2.Size = new System.Drawing.Size(89, 84);
             btnYo2.TabIndex = 39;
             btnYo2.UseVisualStyleBackColor = true;
             // 
@@ -379,11 +337,8 @@
             Controls.Add(optionsEd);
             Controls.Add(choicer);
             Controls.Add(filTree);
-            Controls.Add(pot1);
-            Controls.Add(pan1);
             Controls.Add(slider2);
             Controls.Add(meterLinear);
-            Controls.Add(meterLog);
             Controls.Add(meterDots);
             Controls.Add(toolStrip1);
             Controls.Add(slider1);
@@ -405,12 +360,9 @@
         private PropertyGridEx propGrid;
         private ClickGrid clickGrid1;
         private Meter meterDots;
-        private Meter meterLog;
         private Meter meterLinear;
         private Slider slider1;
         private Slider slider2;
-        private Pan pan1;
-        private Pot pot1;
         private ToolStripSlider toolStripSlider1;
         private ToolStripMeter toolStripMeter1;
         private FilTree filTree;
@@ -429,11 +381,11 @@
         private System.Windows.Forms.PictureBox picGraphics;
         private System.Windows.Forms.ToolStripButton btnYo;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-        private System.Windows.Forms.Button btnYo2;
         private ToolStripProgressBarEx toolStripProgressBarEx1;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.ToolStripProgressBar toolStripProgressBar1;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
+        private System.Windows.Forms.Button btnYo2;
     }
 }
