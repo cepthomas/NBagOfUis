@@ -28,8 +28,7 @@ class Program
 
         try
         {
-            //var host = new TestHost();
-            var host = new TestA();
+            var host = new TestHost();
             Application.Run(host);
         }
         catch (Exception ex)
