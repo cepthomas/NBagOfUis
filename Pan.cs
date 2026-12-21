@@ -1,181 +1,177 @@
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using Ephemera.NBagOfTricks;
-using System.ComponentModel;
 
+namespace Ephemera.NBagOfUis;
 
-namespace Ephemera.NBagOfUis
+/// <summary>Pan slider control</summary>
+public class Pan : UserControl
 {
-    /// <summary>
-    /// Pan slider control
-    /// </summary>
-    public partial class Pan : UserControl
+    #region Fields
+    /// <summary> </summary>
+    double _value;
+
+    /// <summary>The brush.</summary>
+    readonly SolidBrush _brush = new(Color.White);
+
+    /// <summary>For drawing text.</summary>
+    readonly StringFormat _format = new() { LineAlignment = StringAlignment.Center, Alignment = StringAlignment.Center };
+    #endregion
+
+    #region Properties
+    /// <summary>The current Pan setting.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public double Value
     {
-        #region Fields
-        /// <summary> </summary>
-        double _value;
-
-        /// <summary>The brush.</summary>
-        readonly SolidBrush _brush = new(Color.White);
-
-        /// <summary>For drawing text.</summary>
-        readonly StringFormat _format = new() { LineAlignment = StringAlignment.Center, Alignment = StringAlignment.Center };
-        #endregion
-
-        #region Properties
-        /// <summary>The current Pan setting.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public double Value
+        get
         {
-            get
-            {
-                return _value;
-            }
-            set
-            {
-                _value = MathUtils.Constrain(value, -1.0, 1.0, 0.01);
-                ValueChanged?.Invoke(this, EventArgs.Empty);
-                Invalidate();
-            }
+            return _value;
+        }
+        set
+        {
+            _value = MathUtils.Constrain(value, -1.0, 1.0, 0.01);
+            ValueChanged?.Invoke(this, EventArgs.Empty);
+            Invalidate();
+        }
+    }
+
+    /// <summary>For styling.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+    public Color DrawColor { get { return _brush.Color; } set { _brush.Color = value; } }
+    #endregion
+
+    #region Events
+    /// <summary>True when pan value changed.</summary>
+    public event EventHandler? ValueChanged;
+    #endregion
+
+    #region Lifecycle
+    /// <summary>
+    /// Creates a new Pan control.
+    /// </summary>
+    public Pan()
+    {
+        SetStyle(ControlStyles.DoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint, true);
+        InitializeComponent();
+    }
+
+    /// <summary>
+    /// Clean up any resources being used.
+    /// </summary>
+    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _brush.Dispose();
+            _format.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    /// <summary>
+    /// Designer.
+    /// </summary>
+    private void InitializeComponent()
+    {
+        SuspendLayout();
+        Name = "pan";
+        Size = new Size(150, 30);
+        ResumeLayout(false);
+    }
+    #endregion
+
+    /// <summary>
+    /// Draw control.
+    /// </summary>
+    protected override void OnPaint(PaintEventArgs pe)
+    {
+        // Setup.
+        pe.Graphics.Clear(BackColor);
+
+        // Draw data.
+        string panValue;
+        if (_value == 0.0)
+        {
+            pe.Graphics.FillRectangle(_brush, Width / 2 - 1, 0, 2, Height);
+            panValue = "C";
+        }
+        else if (_value > 0)
+        {
+            pe.Graphics.FillRectangle(_brush, Width / 2, 0, (int)(Width / 2 * _value), Height);
+            panValue = $"{_value:f02} right";
+        }
+        else // < 0
+        {
+            int w = (int)(Width / 2 * -_value);
+            pe.Graphics.FillRectangle(_brush, (Width / 2 - w), 0, w, Height);
+            panValue = $"{-_value:f02} left";
         }
 
-        /// <summary>For styling.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public Color DrawColor { get { return _brush.Color; } set { _brush.Color = value; } }
-        #endregion
+        // Draw text.
+        pe.Graphics.DrawString(panValue, Font, Brushes.Black, ClientRectangle, _format);
+    }
 
-        #region Events
-        /// <summary>True when pan value changed.</summary>
-        public event EventHandler? ValueChanged;
-        #endregion
-
-        #region Lifecycle
-        /// <summary>
-        /// Creates a new Pan control.
-        /// </summary>
-        public Pan()
+    /// <summary>
+    /// Handle dragging.
+    /// </summary>
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        if (e.Button == MouseButtons.Left)
         {
-            SetStyle(ControlStyles.DoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint, true);
-            InitializeComponent();
+            SetValueFromMouse(e);
         }
+        base.OnMouseMove(e);
+    }
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+    /// <summary>
+    /// Handle dragging.
+    /// </summary>
+    protected override void OnMouseDown(MouseEventArgs e)
+    {
+        switch (e.Button)
         {
-            if (disposing)
-            {
-                _brush.Dispose();
-                _format.Dispose();
-            }
-            base.Dispose(disposing);
-        }
-
-        /// <summary>
-        /// Designer.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            SuspendLayout();
-            Name = "pan";
-            Size = new Size(150, 30);
-            ResumeLayout(false);
-        }
-        #endregion
-
-        /// <summary>
-        /// Draw control.
-        /// </summary>
-        protected override void OnPaint(PaintEventArgs pe)
-        {
-            // Setup.
-            pe.Graphics.Clear(BackColor);
-
-            // Draw data.
-            string panValue;
-            if (_value == 0.0)
-            {
-                pe.Graphics.FillRectangle(_brush, Width / 2 - 1, 0, 2, Height);
-                panValue = "C";
-            }
-            else if (_value > 0)
-            {
-                pe.Graphics.FillRectangle(_brush, Width / 2, 0, (int)(Width / 2 * _value), Height);
-                panValue = $"{_value:f02} right";
-            }
-            else // < 0
-            {
-                int w = (int)(Width / 2 * -_value);
-                pe.Graphics.FillRectangle(_brush, (Width / 2 - w), 0, w, Height);
-                panValue = $"{-_value:f02} left";
-            }
-
-            // Draw text.
-            pe.Graphics.DrawString(panValue, Font, Brushes.Black, ClientRectangle, _format);
-        }
-
-        /// <summary>
-        /// Handle dragging.
-        /// </summary>
-        protected override void OnMouseMove(MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
+            case MouseButtons.Left:
                 SetValueFromMouse(e);
-            }
-            base.OnMouseMove(e);
+                break;
+
+            case MouseButtons.Right:
+                Value = 0;
+                break;
         }
 
-        /// <summary>
-        /// Handle dragging.
-        /// </summary>
-        protected override void OnMouseDown(MouseEventArgs e)
+        base.OnMouseDown(e);
+    }
+
+    /// <summary>
+    /// Calculate position.
+    /// </summary>
+    /// <param name="e"></param>
+    void SetValueFromMouse(MouseEventArgs e)
+    {
+        Value = ((double)e.X / Width * 2.0f) - 1.0f;
+    }
+
+    /// <summary>
+    /// Handle the nudge key.
+    /// </summary>
+    /// <param name="e"></param>
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        if (e.Control)
         {
-            switch (e.Button)
+            if (e.KeyCode == Keys.Down)
             {
-                case MouseButtons.Left:
-                    SetValueFromMouse(e);
-                    break;
-
-                case MouseButtons.Right:
-                    Value = 0;
-                    break;
+                Value -= 0.01f;
             }
-
-            base.OnMouseDown(e);
-        }
-
-        /// <summary>
-        /// Calculate position.
-        /// </summary>
-        /// <param name="e"></param>
-        void SetValueFromMouse(MouseEventArgs e)
-        {
-            Value = ((double)e.X / Width * 2.0f) - 1.0f;
-        }
-
-        /// <summary>
-        /// Handle the nudge key.
-        /// </summary>
-        /// <param name="e"></param>
-        protected override void OnKeyDown(KeyEventArgs e)
-        {
-            if (e.Control)
+            else if (e.KeyCode == Keys.Up)
             {
-                if (e.KeyCode == Keys.Down)
-                {
-                    Value -= 0.01f;
-                }
-                else if (e.KeyCode == Keys.Up)
-                {
-                    Value += 0.01f;
-                }
+                Value += 0.01f;
             }
-
-            base.OnKeyDown(e);
         }
+
+        base.OnKeyDown(e);
     }
 }

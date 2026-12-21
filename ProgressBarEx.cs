@@ -6,7 +6,7 @@ using System.Reflection;
 
 namespace Ephemera.NBagOfUis;
 
-/// <summary>The standard ProgressBar ignores the ForeColor property - this is the fix.</summary>
+/// <summary>The standard ProgressBar ignores the ForeColor and Border properties - this is the fix.</summary>
 public class ProgressBarEx : ProgressBar
 {
     /// <summary>Drawing the active elements of a control.</summary>
@@ -55,7 +55,7 @@ public class ProgressBarEx : ProgressBar
 }
 
 
-/// <summary>Simple toolstrip container for the slider.</summary>
+/// <summary>Toolstrip container for ProgressBarEx.</summary>
 [ToolStripItemDesignerAvailability(ToolStripItemDesignerAvailability.ToolStrip | ToolStripItemDesignerAvailability.StatusStrip)]
 public class ToolStripProgressBarEx : ToolStripControlHost
 {
@@ -147,7 +147,7 @@ public class ToolStripProgressBarEx : ToolStripControlHost
     /// <returns></returns>
     public override string ToString()
     {
-        return "TODO1";
+        return _pbar.ToString();
     }
 
     /// <summary>Pass through.</summary>

@@ -11,7 +11,8 @@ No dependencies on external components. Does use my NBagOfTricks.
 
 ## General purpose UI components
 - PropertyGridEx: Added a few features for custom buttons and labels.
-- Settings: Base class for custom settings with persistence and editor.
+- ProgressBarEx: Added color and border properties.
+- SettingsEditor: Base class for custom settings with persistence and editor.
 - FilTree: Folder/file tree control with filters and notifications.
 - OptionsEditor: User can select on/off options.
 - ChoiceSelector: User can pick one of the options.
@@ -19,6 +20,5 @@ No dependencies on external components. Does use my NBagOfTricks.
 - TextViewer: With colorizing.
 - WaitCursor: Easy to use cursor.
 - Slider: Generic slider control.
-- Meter: Linear or log.
-- Pot: Just like on your guitar.
-- Pan: Just like on your hifi.
+- Meter: Various styles.
+- Pot: Rotary knob.

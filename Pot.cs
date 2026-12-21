@@ -9,254 +9,236 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Ephemera.NBagOfTricks;
 
+namespace Ephemera.NBagOfUis;
 
-namespace Ephemera.NBagOfUis
+/// <summary>Simple potentiometer.</summary>
+public class Pot : UserControl
 {
-    /// <summary>
-    /// Control potentiometer.
-    /// </summary>
-    public partial class Pot : UserControl
+    #region Fields
+    /// <summary>If user resets. This is the first value assigned to Value.</summary>
+    double _resetVal = double.NaN;
+
+    /// <summary> </summary>
+    double _beginDragValue = 0.0;
+
+    /// <summary> </summary>
+    int _beginDragY = 0;
+
+    /// <summary> </summary>
+    bool _dragging = false;
+
+    /// <summary>For drawing.</summary>
+    readonly Pen _pen = new(Color.Black, 3.0f) { LineJoin = System.Drawing.Drawing2D.LineJoin.Round };
+
+    /// <summary>For drawing text.</summary>
+    readonly StringFormat _format = new() { LineAlignment = StringAlignment.Center, Alignment = StringAlignment.Center };
+    #endregion
+
+    #region Backing fields
+    double _resolution = 5.0;
+    double _minimum = 0.0;
+    double _maximum = 100.0;
+    double _value = 50.0;
+    #endregion
+
+    #region Properties
+    /// <summary>For styling.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+    public Color DrawColor { get { return _pen.Color; } set { _pen.Color = value; } }
+
+    /// <summary>Name etc.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+    public string Label { get; set; } = "???";
+
+    /// <summary>Per step resolution of this pot.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+    public double Resolution
     {
-        /// <summary></summary>
-        public enum Taper { Linear, Log }
+        get { return _resolution; }
+        set { _resolution = value; Rescale(); }
+    }
 
-        #region Fields
-        /// <summary>If user resets. This is the first value assigned to Value.</summary>
-        double _resetVal = double.NaN;
+    /// <summary>Minimum Value of the pot.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+    public double Minimum
+    {
+        get { return _minimum; }
+        set { _minimum = value; Rescale(); }
+    }
 
-        /// <summary> </summary>
-        double _beginDragValue = 0.0;
+    /// <summary>Maximum Value of the pot.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+    public double Maximum
+    {
+        get { return _maximum; }
+        set { _maximum = value; Rescale(); }
+    }
 
-        /// <summary> </summary>
-        int _beginDragY = 0;
+    /// <summary>The current value of the pot.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+    public double Value
+    {
+        get { return _value; }
+        set { _value = MathUtils.Constrain(value, _minimum, _maximum, _resolution); if (double.IsNaN(_resetVal)) _resetVal = value; Invalidate(); }
+    }
+    #endregion
 
-        /// <summary> </summary>
-        bool _dragging = false;
+    #region Events
+    /// <summary>Value changed event.</summary>
+    public event EventHandler? ValueChanged;
+    #endregion
 
-        /// <summary>For drawing.</summary>
-        readonly Pen _pen = new(Color.Black, 3.0f) { LineJoin = System.Drawing.Drawing2D.LineJoin.Round };
+    #region Lifecycle
+    /// <summary>
+    /// Creates a new pot control.
+    /// </summary>
+    public Pot()
+    {
+        SetStyle(ControlStyles.DoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint, true);
+        InitializeComponent();
+        AutoScaleDimensions = new SizeF(6F, 13F);
+        AutoScaleMode = AutoScaleMode.Font;
+        Name = "Pot";
+        Size = new Size(115, 86);
+    }
 
-        /// <summary>For drawing text.</summary>
-        readonly StringFormat _format = new() { LineAlignment = StringAlignment.Center, Alignment = StringAlignment.Center };
-        #endregion
-
-        #region Backing fields
-        double _resolution = 5.0;
-        double _minimum = 0.0;
-        double _maximum = 100.0;
-        double _value = 50.0;
-        #endregion
-
-        #region Properties
-        /// <summary>For styling.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public Color DrawColor { get { return _pen.Color; } set { _pen.Color = value; } }
-
-        /// <summary>Name etc.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public string Label { get; set; } = "???";
-
-        /// <summary>Taper.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public Taper PotTaper { get; set; } = Taper.Linear;
-
-        /// <summary>Per step resolution of this pot.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public double Resolution
+    /// <summary> 
+    /// Clean up any resources being used.
+    /// </summary>
+    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
         {
-            get { return _resolution; }
-            set { _resolution = value; Rescale(); }
+            _pen.Dispose();
+            _format.Dispose();
         }
+        base.Dispose(disposing);
+    }
 
-        /// <summary>Minimum Value of the pot.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public double Minimum
+    /// <summary>
+    /// Designer.
+    /// </summary>
+    private void InitializeComponent()
+    {
+        this.SuspendLayout();
+        // 
+        // Pot
+        // 
+        this.Name = "Pot";
+        this.Size = new System.Drawing.Size(60, 60);
+        this.ResumeLayout(false);
+
+    }
+    #endregion
+
+    #region Calcs
+    /// <summary>
+    /// If min or max or resolution changed by client.
+    /// </summary>
+    void Rescale()
+    {
+        _minimum = MathUtils.Constrain(_minimum, _minimum, _maximum, _resolution);
+        _maximum = MathUtils.Constrain(_maximum, _minimum, _maximum, _resolution);
+        _value = MathUtils.Constrain(_value, _minimum, _maximum, _resolution);
+        Invalidate();
+    }
+    #endregion
+
+    #region Event handlers
+    /// <summary>
+    /// Draws the control.
+    /// </summary>
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        int diameter = Math.Min(Width - 4, Height - 4);
+
+        System.Drawing.Drawing2D.GraphicsState state = e.Graphics.Save();
+
+        e.Graphics.Clear(BackColor);
+        e.Graphics.TranslateTransform(Width / 2, Height / 2);
+        e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        e.Graphics.DrawArc(_pen, new(diameter / -2, diameter / -2, diameter, diameter), 135, 270);
+
+        double percent = (_value - _minimum) / (_maximum - _minimum);
+        double degrees = 135 + (percent * 270);
+        double x = (diameter / 2.0) * Math.Cos(Math.PI * degrees / 180);
+        double y = (diameter / 2.0) * Math.Sin(Math.PI * degrees / 180);
+        e.Graphics.DrawLine(_pen, 0, 0, (float)x, (float)y);
+
+        Rectangle srect = new(0, 7, 0, 0);
+        string sval = _value.ToString("#0." + new string('0', MathUtils.DecPlaces(_resolution)));
+        e.Graphics.DrawString(sval, Font, Brushes.Black, srect, _format);
+
+        srect = new(0, 20, 0, 0);
+        e.Graphics.DrawString(Label, Font, Brushes.Black, srect, _format);
+
+        e.Graphics.Restore(state);
+        base.OnPaint(e);
+    }
+
+    /// <summary>
+    /// Handles the mouse down event to allow changing value by dragging.
+    /// </summary>
+    protected override void OnMouseDown(MouseEventArgs e)
+    {
+        _dragging = true;
+        _beginDragY = e.Y;
+        _beginDragValue = _value;
+        base.OnMouseDown(e);
+    }
+
+    /// <summary>
+    /// Handles the mouse up event to allow changing value by dragging.
+    /// </summary>
+    protected override void OnMouseUp(MouseEventArgs e)
+    {
+        _dragging = false;
+        base.OnMouseUp(e);
+    }
+
+    /// <summary>
+    /// Handles the mouse down event to allow changing value by dragging.
+    /// </summary>
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        if (_dragging)
         {
-            get { return _minimum; }
-            set { _minimum = value; Rescale(); }
-        }
+            int ydiff = _beginDragY - e.Y; // pixels
 
-        /// <summary>Maximum Value of the pot.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public double Maximum
-        {
-            get { return _maximum; }
-            set { _maximum = value; Rescale(); }
-        }
+            double oldval = Value;
+            double delta = (_maximum - _minimum) * (ydiff / 100.0);
+            double newValue = MathUtils.Constrain(_beginDragValue + delta, _minimum, _maximum, _resolution);
+            Value = newValue;
 
-        /// <summary>The current value of the pot.</summary>
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public double Value
-        {
-            get { return _value; }
-            set { _value = MathUtils.Constrain(value, _minimum, _maximum, _resolution); if (double.IsNaN(_resetVal)) _resetVal = value; Invalidate(); }
-        }
-        #endregion
-
-        #region Events
-        /// <summary>Value changed event.</summary>
-        public event EventHandler? ValueChanged;
-        #endregion
-
-        #region Lifecycle
-        /// <summary>
-        /// Creates a new pot control.
-        /// </summary>
-        public Pot()
-        {
-            SetStyle(ControlStyles.DoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint, true);
-            InitializeComponent();
-            AutoScaleDimensions = new SizeF(6F, 13F);
-            AutoScaleMode = AutoScaleMode.Font;
-            Name = "Pot";
-            Size = new Size(115, 86);
-        }
-
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing)
+            if (oldval != Value)
             {
-                _pen.Dispose();
-                _format.Dispose();
-            }
-            base.Dispose(disposing);
-        }
-
-        /// <summary>
-        /// Designer.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            this.SuspendLayout();
-            // 
-            // Pot
-            // 
-            this.Name = "Pot";
-            this.Size = new System.Drawing.Size(60, 60);
-            this.ResumeLayout(false);
-
-        }
-        #endregion
-
-        #region Calcs
-        /// <summary>
-        /// If min or max or resolution changed by client.
-        /// </summary>
-        void Rescale()
-        {
-            _minimum = MathUtils.Constrain(_minimum, _minimum, _maximum, _resolution);
-            _maximum = MathUtils.Constrain(_maximum, _minimum, _maximum, _resolution);
-            _value = MathUtils.Constrain(_value, _minimum, _maximum, _resolution);
-            Invalidate();
-        }
-        #endregion
-
-        #region Event handlers
-        /// <summary>
-        /// Draws the control.
-        /// </summary>
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            int diameter = Math.Min(Width - 4, Height - 4);
-
-            System.Drawing.Drawing2D.GraphicsState state = e.Graphics.Save();
-
-            e.Graphics.Clear(BackColor);
-            e.Graphics.TranslateTransform(Width / 2, Height / 2);
-            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            e.Graphics.DrawArc(_pen, new(diameter / -2, diameter / -2, diameter, diameter), 135, 270);
-
-            double val = PotTaper == Taper.Log ? Math.Log10(_value) : _value;
-            double min = PotTaper == Taper.Log ? Math.Log10(_minimum) : _minimum;
-            double max = PotTaper == Taper.Log ? Math.Log10(_maximum) : _maximum;
-            double percent = (val - min) / (max - min);
-
-            double degrees = 135 + (percent * 270);
-            double x = (diameter / 2.0) * Math.Cos(Math.PI * degrees / 180);
-            double y = (diameter / 2.0) * Math.Sin(Math.PI * degrees / 180);
-            e.Graphics.DrawLine(_pen, 0, 0, (float)x, (float)y);
-
-            Rectangle srect = new(0, 7, 0, 0);
-            string sval = _value.ToString("#0." + new string('0', MathUtils.DecPlaces(_resolution)));
-            e.Graphics.DrawString(sval, Font, Brushes.Black, srect, _format);
-
-            srect = new(0, 20, 0, 0);
-            e.Graphics.DrawString(Label, Font, Brushes.Black, srect, _format);
-
-            e.Graphics.Restore(state);
-            base.OnPaint(e);
-        }
-
-        /// <summary>
-        /// Handles the mouse down event to allow changing value by dragging.
-        /// </summary>
-        protected override void OnMouseDown(MouseEventArgs e)
-        {
-            _dragging = true;
-            _beginDragY = e.Y;
-            _beginDragValue = _value;
-            base.OnMouseDown(e);
-        }
-
-        /// <summary>
-        /// Handles the mouse up event to allow changing value by dragging.
-        /// </summary>
-        protected override void OnMouseUp(MouseEventArgs e)
-        {
-            _dragging = false;
-            base.OnMouseUp(e);
-        }
-
-        /// <summary>
-        /// Handles the mouse down event to allow changing value by dragging.
-        /// </summary>
-        protected override void OnMouseMove(MouseEventArgs e)
-        {
-            if (_dragging)
-            {
-                int ydiff = _beginDragY - e.Y; // pixels
-
-                double oldval = Value;
-                //double val = Taper == Taper.Log ? Math.Log10(_value) : _value;
-                double min = PotTaper == Taper.Log ? Math.Log10(_minimum) : _minimum;
-                double max = PotTaper == Taper.Log ? Math.Log10(_maximum) : _maximum;
-                double delta = (max - min) * (ydiff / 100.0);
-                double newValue = MathUtils.Constrain(_beginDragValue + delta, min, max, _resolution);
-                Value = PotTaper == Taper.Log ? Math.Pow(newValue, 10) : newValue;
-
-                if (oldval != Value)
-                {
-                    ValueChanged?.Invoke(this, EventArgs.Empty);
-                }
-            }
-            base.OnMouseMove(e);
-        }
-
-        /// <summary>
-        /// Handle the nudge key.
-        /// </summary>
-        /// <param name="e"></param>
-        protected override void OnKeyDown(KeyEventArgs e)
-        {
-            if (e.Control)
-            {
-                if (e.KeyCode == Keys.Down)
-                {
-                    Value -= _resolution;
-                }
-                else if (e.KeyCode == Keys.Up)
-                {
-                    Value += _resolution;
-                }
                 ValueChanged?.Invoke(this, EventArgs.Empty);
             }
-
-            base.OnKeyDown(e);
         }
-        #endregion
+        base.OnMouseMove(e);
     }
+
+    /// <summary>
+    /// Handle the nudge key.
+    /// </summary>
+    /// <param name="e"></param>
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        if (e.Control)
+        {
+            if (e.KeyCode == Keys.Down)
+            {
+                Value -= _resolution;
+            }
+            else if (e.KeyCode == Keys.Up)
+            {
+                Value += _resolution;
+            }
+            ValueChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        base.OnKeyDown(e);
+    }
+    #endregion
 }
