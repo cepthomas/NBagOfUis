@@ -8,7 +8,7 @@ using Ephemera.NBagOfTricks;
 
 namespace Ephemera.NBagOfUis;
 
-/// <summary>Implements a rudimentary meter for data display - not best for audio.</summary>
+/// <summary>Implements a rudimentary meter for data display.</summary>
 public class Meter : UserControl
 {
     /// <summary>Display types.</summary>
@@ -44,11 +44,11 @@ public class Meter : UserControl
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
     public MeterStyle Style { get; set; } = MeterStyle.Bar;
 
-    /// <summary>Minimum value. If Log type, this is in db - usually -60;</summary>
+    /// <summary>Minimum value.</summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
     public double Minimum { get; set; } = 0;
 
-    /// <summary>Maximum value. If Log type, this is in db - usually +18.</summary>
+    /// <summary>Maximum value.</summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
     public double Maximum { get; set; } = 100;
 
@@ -248,14 +248,17 @@ public class ToolStripMeter : ToolStripControlHost
     public ToolStripMeter() : base(new Meter())
     {
         _meter = (Meter)Control;
+        _meter.Orientation = Orientation.Horizontal;
         AutoSize = false;
         Width = _meter.Width;
-        _meter.Orientation = Orientation.Horizontal;
     }
 
     /// <summary>
-    /// Add a new data point. If Log, this will convert for you.
+    /// Add a new data point.
     /// </summary>
     /// <param name="val"></param>
-    public void AddValue(double val) { _meter.AddValue(val); }
+    public void AddValue(double val)
+    {
+        _meter.AddValue(val);
+    }
 }
